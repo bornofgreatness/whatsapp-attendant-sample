@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sample — Atendente Virtual WhatsApp</title>
+  <style>
+    :root {
+      --bg: #0b141a;
+      --card: #111b21;
+      --wa: #25d366;
+      --wa-dark: #128c7e;
+      --bubble-user: #005c4b;
+      --bubble-bot: #202c33;
+      --text: #e9edef;
+      --muted: #8696a0;
+      --border: #2a3942;
+      --warn: #ffb020;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 32px 20px 48px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(37, 211, 102, 0.15);
+      color: var(--wa);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); max-width: 760px; }
+    .author { margin-top: 14px; color: var(--muted); font-size: 14px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      margin-top: 24px;
+    }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h2 { font-size: 15px; color: var(--wa); margin-bottom: 12px; }
+    .card ul { padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .phone {
+      background: #0a1014;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .phone-head {
+      background: var(--wa-dark);
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .chat { padding: 16px; min-height: 320px; display: flex; flex-direction: column; gap: 10px; }
+    .bubble {
+      max-width: 82%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      white-space: pre-wrap;
+    }
+    .bubble.user { align-self: flex-end; background: var(--bubble-user); }
+    .bubble.bot { align-self: flex-start; background: var(--bubble-bot); }
+    .bubble.handoff { border-left: 3px solid var(--warn); }
+    .time { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .flow {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin: 22px 0 8px; font-size: 13px;
+    }
+    .node {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+    .arrow { color: var(--wa); }
+    pre {
+      background: #060b0f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+    code { font-family: Consolas, monospace; }
+    .endpoint { color: #60a5fa; }
+    .ok { color: var(--wa); }
+    footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">Portfolio Sample</div>
+    <h1>Atendente Virtual para WhatsApp</h1>
+    <p class="subtitle">
+      Exemplo de bot para WhatsApp Business API com FAQ, entendimento de intenções (NLP),
+      base de respostas editável e escalonamento automático para atendimento humano.
+    </p>
+    <p class="author">Jorge Romero · Desenvolvedor de Chatbots com IA · Python / FastAPI</p>
+
+    <div class="flow">
+      <div class="node">WhatsApp Business API</div>
+      <span class="arrow">→</span>
+      <div class="node">Webhook</div>
+      <span class="arrow">→</span>
+      <div class="node">Motor NLP / FAQ</div>
+      <span class="arrow">→</span>
+      <div class="node">Resposta ou Handoff</div>
+    </div>
+
+    <div class="grid">
+      <div class="phone">
+        <div class="phone-head">Atendimento Demo · online</div>
+        <div class="chat">
+          <div class="bubble user">Qual o horário de atendimento?<div class="time">14:02</div></div>
+          <div class="bubble bot">Atendemos de segunda a sexta, das 9h às 18h (horário de Brasília).<div class="time">14:02</div></div>
+          <div class="bubble user">Quanto custa o serviço?<div class="time">14:03</div></div>
+          <div class="bubble bot">Temos planos a partir de R$ 97/mês. Posso te enviar a tabela completa.<div class="time">14:03</div></div>
+          <div class="bubble user">Quero falar com um atendente<div class="time">14:04</div></div>
+          <div class="bubble bot handoff">Entendi. Vou te conectar com um atendente humano agora. Por favor, aguarde alguns instantes.<div class="time">14:04 · handoff</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Funcionalidades do sample</h2>
+          <ul>
+            <li>Integração via webhook (WhatsApp Business API)</li>
+            <li>FAQ com respostas predefinidas</li>
+            <li>Detecção de intenção (NLP leve / expansível com IA)</li>
+            <li>Handoff para humano por palavra-chave ou baixa confiança</li>
+            <li>Fila de atendimento humano</li>
+            <li>Logs de conversa por contato</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h2>No projeto real eu entrego</h2>
+          <ul>
+            <li>Conexão oficial WhatsApp Business API</li>
+            <li>Painel para editar FAQs sem código</li>
+            <li>Regras de escalonamento configuráveis</li>
+            <li>Testes, documentação e suporte na implantação</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>Exemplo de webhook</h2>
+      <pre><code><span class="endpoint">POST</span> /webhook/whatsapp
+
+{
+  "from_number": "+5511999999999",
+  "contact_name": "Maria",
+  "message": "Qual o prazo de entrega?"
+}
+
+<span class="ok">Response</span>
+{
+  "reply": "A implementação padrão leva de 5 a 10 dias úteis...",
+  "intent": "prazo",
+  "confidence": 0.82,
+  "handoff": false,
+  "routed_to_human": false
+}</code></pre>
+    </div>
+
+    <footer>
+      Sample para demonstração em propostas Workana. Código e demo ao vivo disponíveis sob demanda.
+    </footer>
+  </div>
+</body>
+</html>
